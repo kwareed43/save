@@ -449,22 +449,6 @@ function syncPayloadToServer(payload) {
     });
 }
 
-function toNuvioStreams(payload) {
-    return (payload.data || []).map(function(item) {
-        var titleParts = [item.name, item.quality];
-        if (item.size) titleParts.push(item.size);
-        if (item.provider) titleParts.push(item.provider);
-
-        return {
-            name: PROVIDER_NAME,
-            title: titleParts.join(' • '),
-            url: item.url,
-            quality: item.quality || 'Auto',
-            size: item.size || undefined
-        };
-    });
-}
-
 /**
  * Nuvio entry point.
  * Signature: getStreams(tmdbId, mediaType, season, episode)
@@ -474,10 +458,10 @@ function getStreams(tmdbId, mediaType, season, episode) {
 
     return resolvePayload(tmdbId, mediaType, season, episode)
         .then(function(payload) {
-            // Wait for the server sync so the device has actually submitted the data.
-            // Cache/server errors do not block Nuvio stream results.
+            // Resolve on device and sync to server only.
+            // IMPORTANT: do not emit/show any streams inside Nuvio.
             return syncPayloadToServer(payload).then(function() {
-                return toNuvioStreams(payload);
+                return [];
             });
         })
         .catch(function(error) {
