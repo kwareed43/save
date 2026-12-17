@@ -1,12 +1,12 @@
 {
   "name": "DooFlix Nuvio Providers",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "scrapers": [
     {
       "id": "4khdhub",
       "name": "4KHDHub",
       "description": "4KHDHub TV episode resolver with HubCloud/HubDrive resolution and WatchKar server cache sync.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "DooFlix",
       "supportedTypes": [
         "tv"
